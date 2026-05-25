@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mi Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#08090d;--bg2:#0e1018;--bg3:#151822;--bg4:#1c2030;
+  --border:#222636;--border2:#2d3348;
+  --text:#dde1f0;--text2:#6b7291;--text3:#3d4460;
+  --green:#50e3a4;--red:#ff6b6b;--blue:#5b8cff;
+  --purple:#9b7dff;--orange:#ff9d4d;--teal:#38d9c0;--yellow:#ffd166;
+  --r:8px;--rl:12px;
+  --mono:'IBM Plex Mono',monospace;--sans:'IBM Plex Sans',sans-serif;
+}
+body{font-family:var(--sans);background:var(--bg);color:var(--text);font-size:13px;min-height:100vh}
+body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);background-size:40px 40px;opacity:.2;pointer-events:none;z-index:0}
+.app{position:relative;z-index:1;padding:22px;max-width:1160px;margin:0 auto}
+.header{display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:14px;margin-bottom:20px}
+.brand-title{font-family:var(--mono);font-size:20px;font-weight:600;letter-spacing:-.02em}
+.brand-title span{color:var(--blue)}
+.brand-sub{font-size:11px;color:var(--text3);display:flex;align-items:center;gap:6px;font-family:var(--mono);margin-top:4px;flex-wrap:wrap}
+.dot{width:6px;height:6px;border-radius:50%;animation:blink 2s infinite;flex-shrink:0}
+.dot.live{background:var(--green)}.dot.loading{background:var(--yellow)}.dot.err{background:var(--red)}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
+.controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.tc-box{display:flex;align-items:center;gap:6px;font-family:var(--mono);font-size:11px;color:var(--text2);background:var(--bg3);border:1px solid var(--border2);border-radius:var(--r);padding:7px 10px}
+.tc-box input{background:transparent;border:none;color:var(--text);font-family:var(--mono);font-size:12px;width:85px;outline:none}
+.tc-src{font-size:9px;color:var(--green);margin-left:2px}
+.cgrp{display:flex;background:var(--bg3);border:1px solid var(--border2);border-radius:var(--r);overflow:hidden}
+.cbtn{padding:7px 14px;font-size:12px;font-family:var(--mono);font-weight:500;cursor:pointer;border:none;background:transparent;color:var(--text2);transition:all .15s}
+.cbtn.on{background:var(--blue);color:#fff}
+.rfbtn{display:flex;align-items:center;gap:5px;padding:7px 12px;border-radius:var(--r);cursor:pointer;color:var(--text2);background:var(--bg3);border:1px solid var(--border2);font-size:11px;font-family:var(--mono);transition:all .15s}
+.rfbtn:hover{color:var(--green);border-color:var(--green)}
+.rfbtn.spin svg{animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:10px;margin-bottom:20px}
+.mcard{background:var(--bg2);border:1px solid var(--border);border-radius:var(--rl);padding:14px 16px;position:relative;overflow:hidden}
+.mcard::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;border-radius:2px 2px 0 0}
+.mcard.c-tot::before{background:linear-gradient(90deg,var(--blue),var(--purple))}
+.mcard.c-pnl::before{background:linear-gradient(90deg,var(--green),var(--teal))}
+.mcard.c-pnl.loss::before{background:linear-gradient(90deg,var(--red),#ff4a8a)}
+.mcard.c-ced::before{background:var(--blue)}
+.mcard.c-cri::before{background:var(--purple)}
+.mcard.c-fci::before{background:var(--yellow)}
+.mlbl{font-family:var(--mono);font-size:9px;color:var(--text3);text-transform:uppercase;letter-spacing:.1em;margin-bottom:7px}
+.mval{font-family:var(--mono);font-size:19px;font-weight:600;line-height:1}
+.msub{font-family:var(--mono);font-size:10px;color:var(--text2);margin-top:5px}
+.up{color:var(--green)}.dn{color:var(--red)}.neu{color:var(--text2)}
+.tabs{display:flex;gap:2px;background:var(--bg2);border:1px solid var(--border);border-radius:var(--rl);padding:4px;width:fit-content;margin-bottom:16px}
+.tab{padding:7px 16px;font-size:12px;font-family:var(--mono);font-weight:500;cursor:pointer;border:none;background:transparent;color:var(--text2);border-radius:6px;transition:all .15s}
+.tab.on{background:var(--bg4);color:var(--text)}
+.shdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.stitle{font-family:var(--mono);font-size:10px;font-weight:500;color:var(--text3);text-transform:uppercase;letter-spacing:.1em}
+.abtn{display:flex;align-items:center;gap:5px;padding:7px 14px;border-radius:var(--r);cursor:pointer;color:var(--text);background:var(--bg3);border:1px solid var(--border2);font-size:12px;font-family:var(--mono);font-weight:500;transition:all .15s}
+.abtn:hover{border-color:var(--blue);color:var(--blue)}
+.twrap{background:var(--bg2);border:1px solid var(--border);border-radius:var(--rl);overflow:hidden;margin-bottom:12px}
+table{width:100%;border-collapse:collapse}
+th{font-family:var(--mono);font-size:9px;color:var(--text3);text-transform:uppercase;letter-spacing:.08em;padding:10px 12px;text-align:right;border-bottom:1px solid var(--border);font-weight:500}
+th:first-child{text-align:left}
+td{padding:11px 12px;border-bottom:1px solid var(--border);text-align:right;color:var(--text);font-family:var(--mono);font-size:12px;vertical-align:middle}
+td:first-child{text-align:left;font-family:var(--sans)}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:var(--bg3)}
+.tkr{font-family:var(--mono);font-weight:600;font-size:13px}
+.tnm{font-size:11px;color:var(--text2);margin-top:2px;font-family:var(--sans)}
+.tdt{font-family:var(--mono);font-size:10px;color:var(--text3);margin-top:2px}
+.src-tag{font-size:9px;color:var(--text3);margin-left:4px}
+.actbtn{font-family:var(--mono);font-size:10px;padding:3px 8px;border-radius:4px;cursor:pointer;border:1px solid var(--border2);background:transparent;color:var(--text2);margin-left:3px;transition:all .15s}
+.actbtn:hover{background:var(--bg3);color:var(--text)}
+.actbtn.del:hover{background:rgba(255,107,107,.1);color:var(--red);border-color:var(--red)}
+.badge{display:inline-block;font-family:var(--mono);font-size:9px;padding:3px 8px;border-radius:20px;font-weight:600;letter-spacing:.05em}
+.bc{background:rgba(91,140,255,.15);color:var(--blue)}
+.bk{background:rgba(155,125,255,.15);color:var(--purple)}
+.bf{background:rgba(80,227,164,.1);color:var(--green)}
+.bb{background:rgba(255,157,77,.12);color:var(--orange)}
+.bm{background:rgba(56,217,192,.1);color:var(--teal)}
+.smets{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px}
+.note{font-size:11px;color:var(--text2);background:var(--bg3);border-radius:var(--r);padding:10px 14px;border-left:2px solid var(--border2);font-family:var(--mono);line-height:1.6;margin-top:8px}
+.alloc-bar{display:flex;height:8px;border-radius:4px;overflow:hidden;gap:2px;margin-bottom:10px}
+.alloc-seg{border-radius:2px}
+.legend{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:16px}
+.leg{display:flex;align-items:center;gap:6px;font-family:var(--mono);font-size:10px;color:var(--text2)}
+.ldot{width:8px;height:8px;border-radius:2px;flex-shrink:0}
+.charts-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
+.ccard{background:var(--bg2);border:1px solid var(--border);border-radius:var(--rl);padding:16px}
+.ctitle{font-family:var(--mono);font-size:9px;color:var(--text3);text-transform:uppercase;letter-spacing:.1em;margin-bottom:12px}
+.cwrap{position:relative;height:200px}
+.mov{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.72);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;z-index:1000}
+.modal{background:var(--bg2);border:1px solid var(--border2);border-radius:var(--rl);padding:24px;width:480px;max-width:95vw;max-height:90vh;overflow-y:auto}
+.modal h2{font-family:var(--mono);font-size:14px;font-weight:600;margin-bottom:18px;display:flex;align-items:center;gap:8px}
+.flbl{font-family:var(--mono);font-size:10px;color:var(--text2);margin-bottom:5px;display:block;text-transform:uppercase;letter-spacing:.05em}
+.finp,.fsel{width:100%;padding:9px 11px;border:1px solid var(--border2);border-radius:var(--r);font-size:13px;font-family:var(--mono);background:var(--bg3);color:var(--text);outline:none;transition:border-color .15s}
+.finp:focus,.fsel:focus{border-color:var(--blue)}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.frow{margin-bottom:12px}
+.fhint{font-family:var(--mono);font-size:10px;color:var(--text3);margin-top:4px}
+.mact{display:flex;gap:8px;justify-content:flex-end;margin-top:18px}
+.mbtn{padding:9px 20px;border-radius:var(--r);font-size:12px;font-family:var(--mono);font-weight:500;cursor:pointer;transition:all .15s}
+.mbp{background:var(--blue);color:#fff;border:none}.mbp:hover{background:#4a7bef}
+.mbc{background:transparent;color:var(--text2);border:1px solid var(--border2)}
+.empty-row{text-align:center;padding:2.5rem;color:var(--text3);font-family:var(--mono);font-size:12px}
+
+/* ── MOBILE RESPONSIVE ─────────────────────────────────────────────────────── */
+@media (max-width: 640px) {
+  .app { padding: 14px; }
+
+  /* Header */
+  .header { flex-direction: column; gap: 10px; }
+  .controls { width: 100%; justify-content: space-between; }
+  .tc-box { flex: 1; }
+  .tc-box input { width: 70px; }
+
+  /* Métricas: 2 columnas en mobile */
+  .metrics { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .mval { font-size: 15px; }
+  .msub { font-size: 9px; }
+  .mlbl { font-size: 8px; }
+
+  /* Tabs: scroll horizontal */
+  .tabs { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab { padding: 7px 12px; font-size: 11px; white-space: nowrap; }
+
+  /* Ocultar tabla en mobile, mostrar cards */
+  .twrap table { display: none; }
+  .twrap { background: transparent; border: none; border-radius: 0; }
+  .asset-cards { display: flex; flex-direction: column; gap: 8px; }
+
+  /* Cards de activos en mobile */
+  .asset-card { background: var(--bg2); border: 1px solid var(--border); border-radius: var(--rl); padding: 14px; }
+  .ac-header { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 10px; }
+  .ac-ticker { font-family: var(--mono); font-weight: 600; font-size: 15px; }
+  .ac-name { font-size: 11px; color: var(--text2); margin-top: 2px; }
+  .ac-date { font-family: var(--mono); font-size: 10px; color: var(--text3); margin-top: 2px; }
+  .ac-pnl { text-align: right; }
+  .ac-pnl-val { font-family: var(--mono); font-weight: 600; font-size: 15px; }
+  .ac-pnl-pct { font-family: var(--mono); font-size: 11px; margin-top: 2px; }
+  .ac-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 10px; }
+  .ac-field { background: var(--bg3); border-radius: 6px; padding: 8px 10px; }
+  .ac-flbl { font-family: var(--mono); font-size: 9px; color: var(--text3); text-transform: uppercase; letter-spacing: .06em; margin-bottom: 3px; }
+  .ac-fval { font-family: var(--mono); font-size: 12px; color: var(--text); font-weight: 500; }
+  .ac-actions { display: flex; gap: 8px; }
+  .ac-btn { flex: 1; padding: 8px; border-radius: var(--r); cursor: pointer; border: 1px solid var(--border2); background: transparent; color: var(--text2); font-family: var(--mono); font-size: 11px; text-align: center; transition: all .15s; }
+  .ac-btn:active { background: var(--bg3); }
+  .ac-btn.del:active { background: rgba(255,107,107,.1); color: var(--red); border-color: var(--red); }
+
+  /* Métricas de sección: 2x2 en mobile */
+  .smets { grid-template-columns: 1fr 1fr; }
+
+  /* Gráficos: columna en mobile */
+  .charts-row { grid-template-columns: 1fr; }
+  .cwrap { height: 160px; }
+
+  /* Alloc bar más visible */
+  .alloc-bar { height: 10px; }
+
+  /* Modal full screen en mobile */
+  .mov { align-items: flex-end; }
+  .modal { width: 100%; border-radius: var(--rl) var(--rl) 0 0; max-height: 92vh; padding: 20px 18px; }
+  .fgrid { grid-template-columns: 1fr; }
+  .mbtn { padding: 12px 20px; font-size: 13px; }
+
+  /* Botón agregar más grande */
+  .abtn { padding: 10px 16px; font-size: 13px; }
+
+  /* Nota */
+  .note { font-size: 10px; }
+}
+
+@media (max-width: 380px) {
+  .metrics { grid-template-columns: 1fr 1fr; }
+  .mval { font-size: 13px; }
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="header">
+    <div>
+      <div class="brand-title">Mi <span>Portfolio</span></div>
+      <div class="brand-sub">
+        <span class="dot live" id="sdot"></span>
+        <span id="stxt">Iniciando...</span>
+        <span id="slast" style="font-size:10px;color:var(--text3)"></span>
+      </div>
+    </div>
+    <div class="controls">
+      <div class="tc-box">
+        <span>CCL $</span>
+        <input type="number" id="tc-inp" value="1492.90" onchange="tcManual()">
+        <span class="tc-src" id="tc-src"></span>
+      </div>
+      <div class="cgrp">
+        <button class="cbtn on" onclick="setCurr('ARS')">ARS</button>
+        <button class="cbtn" onclick="setCurr('USD')">USD</button>
+      </div>
+      <button class="rfbtn" id="rfbtn" onclick="fetchAll()">
+        <svg id="rficon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 12a9 9 0 11-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg>
+        actualizar
+      </button>
+    </div>
+  </div>
+
+  <div class="metrics" id="metrics"></div>
+
+  <div class="tabs">
+    <button class="tab on"  onclick="setTab('resumen')">resumen</button>
+    <button class="tab"     onclick="setTab('cedear')">CEDEARs</button>
+    <button class="tab"     onclick="setTab('cripto')">cripto</button>
+    <button class="tab"     onclick="setTab('fci')">FCI</button>
+    <button class="tab"     onclick="setTab('bonos')">bonos</button>
+    <button class="tab"     onclick="setTab('merval')">merval</button>
+  </div>
+
+  <div id="content"></div>
+</div>
+<div id="mr"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+// ── CONFIG ─────────────────────────────────────────────────────────────────────
+const FH_KEY = 'd7tv451r01qvtspvtudgd7tv451r01qvtspvtue0';
+
+// ── STATE ──────────────────────────────────────────────────────────────────────
+let curr = 'ARS';
+let tc   = 1492.90;
+let tab  = 'resumen';
+let eid  = null;
+let esec = null;
+let live = {}; // { ticker: { price, change1d, source, moneda? } }
+
+// ── PORTFOLIO ─────────────────────────────────────────────────────────────────
+// CEDEARs: ppc = precio subyacente USD al comprar | ratio = CEDEARs por acción
+// inv_pesos = monto real pagado en ARS (usando TC del momento de compra)
+let P = {
+  cedear: [
+    {id:1, ticker:'F',    name:'Ford Motor Co.',            fecha:'06-08-24', qty:10, ppc:9.82,   ratio:1,  inv_pesos:132498.0,  moneda:'USD'},
+    {id:2, ticker:'ADP',  name:'Automatic Data Processing', fecha:'24-12-25', qty:2,  ppc:257.00, ratio:6,  inv_pesos:131650.0,  moneda:'USD'},
+    {id:3, ticker:'HD',   name:'The Home Depot Inc.',       fecha:'24-12-25', qty:10, ppc:347.00, ratio:32, inv_pesos:166200.0,  moneda:'USD'},
+    {id:4, ticker:'META', name:'Meta Platforms Inc.',       fecha:'24-12-25', qty:5,  ppc:665.00, ratio:24, inv_pesos:212300.0,  moneda:'USD'},
+    {id:5, ticker:'MSI',  name:'Motorola Solutions',        fecha:'24-12-25', qty:5,  ppc:376.00, ratio:20, inv_pesos:143900.0,  moneda:'USD'},
+  ],
+  cripto: [
+    {id:1,  ticker:'BTC', name:'Bitcoin — Jun 2024',      fecha:'07-06-24', qty:0.00245766, ppc:55738.52,  inv_pesos:190000.0,  moneda:'USD'},
+    {id:2,  ticker:'BTC', name:'Bitcoin — Oct 2024',      fecha:'27-10-24', qty:0.00248202, ppc:68831.00,  inv_pesos:200000.0,  moneda:'USD'},
+    {id:3,  ticker:'BTC', name:'Bitcoin — Nov 2024',      fecha:'08-11-24', qty:0.00452221, ppc:74873.42,  inv_pesos:400000.0,  moneda:'USD'},
+    {id:4,  ticker:'BTC', name:'Bitcoin — Dic 2024',      fecha:'16-12-24', qty:0.00165912, ppc:106875.85, inv_pesos:200000.0,  moneda:'USD'},
+    {id:5,  ticker:'BTC', name:'Bitcoin — Oct 2025',      fecha:'26-10-25', qty:0.00203347, ppc:115438.00, inv_pesos:350000.0,  moneda:'USD'},
+    {id:6,  ticker:'BTC', name:'Bitcoin — Nov 2025',      fecha:'22-11-25', qty:0.00390140, ppc:85978.00,  inv_pesos:500000.0,  moneda:'USD'},
+    {id:7,  ticker:'ETH', name:'Ethereum — Jul 2024',     fecha:'24-07-24', qty:0.12268859, ppc:3518.00,   inv_pesos:500000.0,  moneda:'USD'},
+    {id:8,  ticker:'ETH', name:'Ethereum — May 2025 #1',  fecha:'11-05-25', qty:0.06505719, ppc:2659.00,   inv_pesos:200000.0,  moneda:'USD'},
+    {id:9,  ticker:'ETH', name:'Ethereum — May 2025 #2',  fecha:'13-05-25', qty:0.09476288, ppc:2727.00,   inv_pesos:300000.0,  moneda:'USD'},
+  ],
+  fci: [
+    {id:1, ticker:'FBAACCARA', name:'FBA Bonos Argentina', fecha:'06-01-26', qty:41153.2118, ppc:12.14972,  inv_pesos:500000.0,  moneda:'ARS', cafciId:{fondo:379, clase:681},  precioManual:13.527623},
+    {id:2, ticker:'FBABONAA',  name:'FBA Renta Pública I', fecha:'09-01-26', qty:63138.7551, ppc:15.838133, inv_pesos:1000000.0, moneda:'ARS', cafciId:{fondo:845, clase:3550}, precioManual:18.339461},
+  ],
+  bonos:  [],
+  merval: [],
+};
+
+const SECS  = {cedear:'CEDEARs', cripto:'Cripto', fci:'FCI', bonos:'Bonos', merval:'Merval'};
+const SCOL  = {cedear:'#5b8cff', cripto:'#9b7dff', fci:'#50e3a4', bonos:'#ff9d4d', merval:'#38d9c0'};
+const SBDG  = {cedear:'bc', cripto:'bk', fci:'bf', bonos:'bb', merval:'bm'};
+
+// ── FETCH: CCL ─────────────────────────────────────────────────────────────────
+async function fetchCCL() {
+  try {
+    const r = await fetch('https://dolarapi.com/v1/dolares/contadoconliquidacion', {signal:AbortSignal.timeout(6000)});
+    if (!r.ok) throw new Error();
+    const d = await r.json();
+    tc = d.venta || d.compra || tc;
+    document.getElementById('tc-inp').value = tc.toFixed(2);
+    document.getElementById('tc-src').textContent = '● live';
+  } catch {
+    document.getElementById('tc-src').textContent = '● manual';
+  }
+}
+
+// ── FETCH: CRIPTO via CoinGecko ────────────────────────────────────────────────
+async function fetchCripto() {
+  try {
+    const r = await fetch('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum&vs_currencies=usd&include_24hr_change=true', {signal:AbortSignal.timeout(8000)});
+    if (!r.ok) throw new Error();
+    const d = await r.json();
+    if (d.bitcoin)  live['BTC'] = {price:d.bitcoin.usd,  change1d:d.bitcoin.usd_24h_change||0,  source:'CoinGecko'};
+    if (d.ethereum) live['ETH'] = {price:d.ethereum.usd, change1d:d.ethereum.usd_24h_change||0, source:'CoinGecko'};
+  } catch(e) { console.warn('CoinGecko error:', e); }
+}
+
+// ── FETCH: CEDEARs via Finnhub ─────────────────────────────────────────────────
+async function fetchCedear() {
+  const tickers = [...new Set(P.cedear.map(a => a.ticker))];
+  await Promise.all(tickers.map(async t => {
+    try {
+      const r = await fetch('https://finnhub.io/api/v1/quote?symbol=' + t + '&token=' + FH_KEY, {signal:AbortSignal.timeout(8000)});
+      if (!r.ok) return;
+      const d = await r.json();
+      if (d && d.c > 0) live[t] = {price:d.c, change1d:d.dp||0, source:'Finnhub'};
+    } catch(e) { console.warn('Finnhub error', t, e); }
+  }));
+}
+
+// ── FETCH: FCI via CAFCI (desde browser) ─────────────────────────────────────
+// Los IDs se obtienen de la URL de la ficha en cafci.org.ar
+// Ej: ficha-fondo.html?q=FONDOID;CLASEID
+async function fetchFCI() {
+  const fondos = P.fci.filter(a => a.cafciId);
+  if (!fondos.length) return;
+
+  await Promise.all(fondos.map(async a => {
+    try {
+      // Scrapear la página HTML de estadisticas.cafci.org.ar directamente
+      const url = 'https://estadisticas.cafci.org.ar/fondos/'+a.cafciId.fondo+'?clase='+a.cafciId.clase;
+      const r = await fetch(url, { signal: AbortSignal.timeout(10000) });
+      if (!r.ok) throw new Error('HTTP '+r.status);
+      const html = await r.text();
+
+      // El HTML de CAFCI tiene estructura:
+      // <td class="flechaTabla">Valor Cuotaparte</td>
+      // <td> 13,527623 </td>
+      // También: "Valor por cada cuotaparte: 13,527623" en texto plano
+
+      let precio = 0;
+
+      // Regex 1: buscar el td que sigue a "Valor Cuotaparte"
+      const m1 = html.match(/Valor Cuotaparte<\/td>\s*<td[^>]*>\s*([\d.,]+)\s*<\/td>/i);
+      if (m1) {
+        // formato "13,527623" → reemplazar coma por punto
+        precio = parseFloat(m1[1].trim().replace(',','.'));
+      }
+
+      // Regex 2: "Valor por cada cuotaparte: 13,527623"
+      if (!precio) {
+        const m2 = html.match(/[Vv]alor por cada cuotaparte[:\s]+([\d]+,[\d]+)/);
+        if (m2) precio = parseFloat(m2[1].replace(',','.'));
+      }
+
+      // Regex 3: buscar div#cuotaparte y el primer número dentro
+      if (!precio) {
+        const m3 = html.match(/id="cuotaparte"[^>]*>[^<]*<[^>]+>\s*([\d]+,[\d]+)/i);
+        if (m3) precio = parseFloat(m3[1].replace(',','.'));
+      }
+
+      if (precio > 0) {
+        live[a.ticker] = {price:precio, change1d:0, source:'CAFCI', moneda:'ARS'};
+        console.log('CAFCI scrape OK', a.ticker, precio);
+        return;
+      }
+
+      console.warn('CAFCI: no se encontró precio en HTML para', a.ticker);
+    } catch(e) {
+      console.warn('CAFCI scrape error', a.ticker, e.message);
+    }
+
+    // Fallback: precio manual
+    if (a.precioManual) {
+      live[a.ticker] = {price:a.precioManual, change1d:0, source:'manual', moneda:'ARS'};
+      console.warn('CAFCI usando precio manual para', a.ticker, a.precioManual);
+    }
+  }));
+}
+
+// ── FETCH ALL ──────────────────────────────────────────────────────────────────
+async function fetchAll() {
+  const btn = document.getElementById('rfbtn');
+  btn.classList.add('spin');
+  setStatus('loading', 'Actualizando precios...');
+  await Promise.allSettled([fetchCCL(), fetchCripto(), fetchCedear(), fetchFCI()]);
+  const now = new Date();
+  document.getElementById('slast').textContent = '· ' + now.toLocaleTimeString('es-AR', {hour:'2-digit',minute:'2-digit',second:'2-digit'});
+  setStatus('ok', 'En vivo');
+  btn.classList.remove('spin');
+  render();
+}
+
+function setStatus(s, msg) {
+  document.getElementById('sdot').className = 'dot ' + (s==='ok'?'live':s==='loading'?'loading':'err');
+  document.getElementById('stxt').textContent = msg;
+}
+
+setInterval(fetchAll, 60000);
+
+// ── HELPERS ────────────────────────────────────────────────────────────────────
+function toC(v, m) { return curr==='ARS' ? (m==='USD'?v*tc:v) : (m==='ARS'?v/tc:v); }
+
+function fmt(v) {
+  if (curr==='ARS') return '$' + v.toLocaleString('es-AR', {minimumFractionDigits:2, maximumFractionDigits:2});
+  const abs=Math.abs(v), s=v<0?'-':'';
+  return s + 'U$D ' + abs.toLocaleString('en-US',{minimumFractionDigits:2, maximumFractionDigits:4});
+}
+function fmtP(v, m) {
+  if (m==='ARS') {
+    // Si es precio de cuotaparte (valor chico, < 10000) mostrar 6 decimales
+    if (v < 10000) return '$' + v.toLocaleString('es-AR', {minimumFractionDigits:6, maximumFractionDigits:6});
+    return '$' + Math.round(v).toLocaleString('es-AR');
+  }
+  return 'U$D ' + v.toLocaleString('en-US',{minimumFractionDigits:2, maximumFractionDigits:6});
+}
+function fp(v) { return (v>=0?'+':'') + v.toFixed(2) + '%'; }
+function fq(v) { return v<1 ? v.toFixed(8) : v.toLocaleString('es-AR'); }
+
+function getLive(a) { return live[a.ticker] || null; }
+
+function calcA(a) {
+  // Invertido: usar inv_pesos si existe (TC histórico real)
+  const inv = a.inv_pesos
+    ? (curr==='ARS' ? a.inv_pesos : a.inv_pesos / tc)
+    : toC(a.qty * a.ppc, a.moneda);
+
+  const lp = getLive(a);
+
+  // Sin precio todavía
+  if (!lp) return {inv, actual:0, pnl:-inv, pct:-100, noPrecio:true, lp:null};
+
+  let actual;
+  if (lp.moneda === 'ARS') {
+    // FCI: precio ya en ARS
+    const ars = a.qty * lp.price;
+    actual = curr==='ARS' ? ars : ars / tc;
+  } else {
+    // CEDEAR: qty/ratio * precio_usd  (ratio=1 para cripto)
+    const ratio = a.ratio || 1;
+    actual = curr==='ARS' ? (a.qty/ratio)*lp.price*tc : (a.qty/ratio)*lp.price;
+  }
+
+  const pnl = actual - inv;
+  const pct = inv > 0 ? (pnl/inv)*100 : 0;
+  return {inv, actual, pnl, pct, noPrecio:false, lp};
+}
+
+function calcS(arr) {
+  let inv=0, actual=0;
+  arr.forEach(a => { const c=calcA(a); inv+=c.inv; actual+=c.actual; });
+  return {inv, actual, pnl:actual-inv, pct:inv>0?((actual-inv)/inv)*100:0};
+}
+
+function calcT() {
+  let inv=0, actual=0;
+  Object.values(P).flat().forEach(a => { const c=calcA(a); inv+=c.inv; actual+=c.actual; });
+  return {inv, actual, pnl:actual-inv, pct:inv>0?((actual-inv)/inv)*100:0};
+}
+
+// ── RENDER ─────────────────────────────────────────────────────────────────────
+function setCurr(c) {
+  curr=c;
+  document.querySelectorAll('.cbtn').forEach(b => b.classList.toggle('on', b.textContent===c));
+  render();
+}
+function tcManual() {
+  tc = parseFloat(document.getElementById('tc-inp').value) || 1492.90;
+  document.getElementById('tc-src').textContent = '● manual';
+  render();
+}
+function setTab(t) {
+  tab=t;
+  document.querySelectorAll('.tab').forEach(b => {
+    const txt = b.textContent.trim().toLowerCase();
+    b.classList.toggle('on',
+      (t==='resumen' && txt==='resumen') ||
+      (t==='cedear'  && txt==='cedeARs'.toLowerCase()) ||
+      (t==='cripto'  && txt==='cripto') ||
+      (t==='fci'     && txt==='fci') ||
+      (t==='bonos'   && txt==='bonos') ||
+      (t==='merval'  && txt==='merval')
+    );
+  });
+  render();
+}
+
+function render() {
+  renderMetrics();
+  renderContent();
+}
+
+function renderMetrics() {
+  const t=calcT(), sc=calcS(P.cedear), sk=calcS(P.cripto), sf=calcS(P.fci);
+  document.getElementById('metrics').innerHTML =
+    mcard('c-tot', 'Portfolio total', fmt(t.actual), 'Invertido: '+fmt(t.inv), '') +
+    mcard('c-pnl'+(t.pnl<0?' loss':''), 'P&L Total', fmt(t.pnl), fp(t.pct), t.pnl>=0?'up':'dn') +
+    mcard('c-ced', 'CEDEARs', fmt(sc.actual), fp(sc.pct)+' · '+fmt(sc.pnl), sc.pnl>=0?'up':'dn') +
+    mcard('c-cri', 'Cripto',   fmt(sk.actual), fp(sk.pct)+' · '+fmt(sk.pnl), sk.pnl>=0?'up':'dn') +
+    fciCard(sf);
+}
+
+function mcard(cls, lbl, val, sub, valCls) {
+  return '<div class="mcard '+cls+'"><div class="mlbl">'+lbl+'</div><div class="mval '+valCls+'">'+val+'</div><div class="msub">'+sub+'</div></div>';
+}
+
+function fciCard(sf) {
+  const hayPrecio = sf.actual > 0;
+  const valTxt  = hayPrecio ? fmt(sf.actual) : '<span style="font-size:13px">cargando...</span>';
+  const valCls  = hayPrecio ? (sf.pnl>=0?'up':'dn') : 'neu';
+  const subTxt  = hayPrecio ? fp(sf.pct)+' · '+fmt(sf.pnl) : 'Inv: '+fmt(sf.inv);
+  const subCls  = hayPrecio ? (sf.pnl>=0?'up':'dn') : '';
+  return '<div class="mcard c-fci"><div class="mlbl">FCI</div><div class="mval '+valCls+'">'+valTxt+'</div><div class="msub '+subCls+'">'+subTxt+'</div></div>';
+}
+
+function renderContent() {
+  const el = document.getElementById('content');
+  if (tab==='resumen') { el.innerHTML = renderResumen(); drawCharts(); }
+  else el.innerHTML = renderSec(tab);
+}
+
+function renderResumen() {
+  let rows='';
+  Object.entries(P).forEach(([s,arr]) => {
+    if (!arr.length) return;
+    const c=calcS(arr), pc=c.pnl>=0?'up':'dn';
+    rows += '<tr><td><span class="badge '+SBDG[s]+'">'+SECS[s]+'</span></td>'
+          + '<td style="text-align:center">'+arr.length+'</td>'
+          + '<td>'+fmt(c.inv)+'</td><td>'+fmt(c.actual)+'</td>'
+          + '<td class="'+pc+'" style="font-weight:600">'+fmt(c.pnl)+'</td>'
+          + '<td class="'+pc+'">'+fp(c.pct)+'</td></tr>';
+  });
+
+  let bars='', leg='';
+  const tot=calcT().actual||1;
+  Object.entries(P).forEach(([s,arr]) => {
+    if (!arr.length) return;
+    const pct=(calcS(arr).actual/tot*100).toFixed(1);
+    bars += '<div class="alloc-seg" style="width:'+Math.max(pct,1)+'%;background:'+SCOL[s]+'" title="'+SECS[s]+': '+pct+'%"></div>';
+    leg  += '<div class="leg"><div class="ldot" style="background:'+SCOL[s]+'"></div>'+SECS[s]+' '+pct+'%</div>';
+  });
+
+  return '<div class="alloc-bar">'+bars+'</div>'
+       + '<div class="legend">'+leg+'</div>'
+       + '<div class="charts-row">'
+       + '<div class="ccard"><div class="ctitle">Distribución</div><div class="cwrap"><canvas id="ch1"></canvas></div></div>'
+       + '<div class="ccard"><div class="ctitle">P&L por categoría</div><div class="cwrap"><canvas id="ch2"></canvas></div></div>'
+       + '</div>'
+       + '<div class="shdr"><div class="stitle">resumen por categoría</div></div>'
+       + '<div class="twrap"><table><thead><tr><th>Categoría</th><th style="text-align:center">Activos</th><th>Invertido</th><th>Valor actual</th><th>P&L</th><th>Rend.</th></tr></thead><tbody>'+rows+'</tbody></table></div>'
+       + '<div class="note">Fuentes: CEDEARs → Finnhub · Cripto → CoinGecko · FCI → CAFCI via ArgentinaDatos · CCL → dolarapi.com · Auto-refresh cada 60s</div>';
+}
+
+function drawCharts() {
+  setTimeout(() => {
+    const c1=document.getElementById('ch1'), c2=document.getElementById('ch2');
+    if (!c1||!c2) return;
+    const lb=[], dA=[], cA=[], lb2=[], dP=[], cP=[];
+    const tot=calcT().actual||1;
+    Object.entries(P).forEach(([s,arr]) => {
+      if (!arr.length) return;
+      const c=calcS(arr);
+      lb.push(SECS[s]); dA.push(+(c.actual/tot*100).toFixed(1)); cA.push(SCOL[s]);
+      lb2.push(SECS[s]); dP.push(+c.pnl.toFixed(2)); cP.push(c.pnl>=0?'#50e3a4':'#ff6b6b');
+    });
+    const gt={color:'#3d4460',font:{size:10,family:"'IBM Plex Mono'"}};
+    new Chart(c1,{type:'doughnut',data:{labels:lb,datasets:[{data:dA,backgroundColor:cA,borderWidth:0,hoverOffset:5}]},options:{responsive:true,maintainAspectRatio:false,cutout:'68%',plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>ctx.label+': '+ctx.raw+'%'}}}}});
+    new Chart(c2,{type:'bar',data:{labels:lb2,datasets:[{data:dP,backgroundColor:cP,borderRadius:4}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:gt,grid:{color:'#151822'}},y:{ticks:{...gt,callback:v=>curr==='ARS'?'$'+Math.round(v/1000)+'k':'U$D'+v.toFixed(0)},grid:{color:'#151822'}}}}});
+  }, 80);
+}
+
+function renderSec(s) {
+  const arr=P[s], c=calcS(arr), pc=c.pnl>=0?'up':'dn';
+  const sm =
+    mcard('', 'Invertido',    fmt(c.inv),    '', '') +
+    mcard('', 'Valor actual', fmt(c.actual), '', '') +
+    mcard('', 'P&L',          fmt(c.pnl),    '', pc) +
+    mcard('', 'Rendimiento',  fp(c.pct),     '', pc);
+
+  let rows = arr.length===0 ? '<tr><td colspan="8" class="empty-row">Sin activos. Usá "+ Agregar activo".</td></tr>' : '';
+
+  arr.forEach(a => {
+    const ca=calcA(a), pc2=ca.pnl>=0?'up':'dn';
+    const lp=ca.lp;
+    const vc=lp&&lp.change1d>=0?'up':'dn';
+
+    let precioCelda, varCelda;
+    if (ca.noPrecio) {
+      precioCelda='<span style="color:var(--text3)">cargando...</span>';
+      varCelda='—';
+    } else if (lp) {
+      const pf = lp.moneda==='ARS' ? fmtP(lp.price,'ARS') : fmtP(lp.price,'USD');
+      precioCelda = pf + '<span class="src-tag">'+lp.source+'</span>';
+      varCelda = '<span class="'+vc+'">'+fp(lp.change1d)+'</span>';
+    } else {
+      precioCelda='<span style="color:var(--text3)">—</span>';
+      varCelda='—';
+    }
+
+    rows += '<tr>'
+      + '<td><div class="tkr">'+a.ticker+'</div><div class="tnm">'+a.name+'</div><div class="tdt">'+a.fecha+'</div></td>'
+      + '<td>'+fq(a.qty)+'</td>'
+      + '<td>'+fmtP(a.ppc, a.moneda)+'</td>'
+      + '<td>'+precioCelda+'</td>'
+      + '<td>'+varCelda+'</td>'
+      + '<td>'+fmt(ca.inv)+'</td>'
+      + '<td class="'+pc2+'" style="font-weight:600">'+(!ca.noPrecio?fmt(ca.pnl):'—')+'<div style="font-size:10px;font-weight:400">'+(!ca.noPrecio?fp(ca.pct):'')+'</div></td>'
+      + '<td><button class="actbtn" onclick="openEdit(\''+s+'\','+a.id+')">editar</button><button class="actbtn del" onclick="delA(\''+s+'\','+a.id+')">×</button></td>'
+      + '</tr>';
+  });
+
+  const NOTES = {
+    fci:    'Precios de cuotaparte via CAFCI (ArgentinaDatos) · Publicación diaria después de las 21hs hábiles.',
+    cripto: 'Precios en tiempo real via CoinGecko · BTC total: 0.01705588 · ETH total: 0.28250866',
+    cedear: 'Precios subyacentes USA via Finnhub · Valor en ARS calculado con CCL vigente.',
+  };
+
+  return '<div class="smets">' + sm + '</div>'
+       + '<div class="shdr"><div class="stitle">'+SECS[s]+'</div><button class="abtn" onclick="openAdd(\''+s+'\')">+ Agregar</button></div>'
+       + '<div class="twrap"><table><thead><tr><th>Activo</th><th>Cantidad</th><th>P.P.C.</th><th>Precio actual</th><th>Var. 24h</th><th>Invertido</th><th>P&L</th><th></th></tr></thead><tbody>'+rows+'</tbody></table></div>'
+       + (NOTES[s] ? '<div class="note">'+NOTES[s]+'</div>' : '');
+}
+
+// ── MODAL ──────────────────────────────────────────────────────────────────────
+function openAdd(s)    { eid=null; esec=s; showModal(s,null); }
+function openEdit(s,id){ eid=id;   esec=s; showModal(s, P[s].find(x=>x.id===id)); }
+
+function showModal(s, a) {
+  const mo = ['ARS','USD'].map(m => '<option value="'+m+'"'+(((a&&a.moneda)||'USD')===m?' selected':'')+'>'+m+'</option>').join('');
+  document.getElementById('mr').innerHTML =
+    '<div class="mov" onclick="if(event.target===this)closeMod()">'
+    + '<div class="modal">'
+    + '<h2>'+(eid?'Editar':'Agregar')+' <span class="badge '+SBDG[s]+'">'+SECS[s]+'</span></h2>'
+    + '<div class="frow"><label class="flbl">Ticker</label><input class="finp" id="ft" placeholder="F, BTC, FBAACCARA..." value="'+(a&&a.ticker||'')+'"><div class="fhint">CEDEARs: símbolo USA (F, META…) · FCI: código del fondo</div></div>'
+    + '<div class="frow"><label class="flbl">Nombre</label><input class="finp" id="fn" value="'+(a&&a.name||'')+'" placeholder="Nombre del activo"></div>'
+    + '<div class="fgrid">'
+    + '<div class="frow"><label class="flbl">Fecha de compra</label><input class="finp" id="fd" placeholder="DD-MM-AA" value="'+(a&&a.fecha||'')+'"></div>'
+    + '<div class="frow"><label class="flbl">Moneda</label><select class="finp fsel" id="fm">'+mo+'</select></div>'
+    + '</div>'
+    + '<div class="fgrid">'
+    + '<div class="frow"><label class="flbl">Cantidad</label><input class="finp" id="fq" type="number" step="any" value="'+(a&&a.qty||'')+'"></div>'
+    + '<div class="frow"><label class="flbl">Ratio (CEDEARs, sino 1)</label><input class="finp" id="fratio" type="number" step="any" value="'+(a&&a.ratio||1)+'"></div>'
+    + '</div>'
+    + '<div class="fgrid">'
+    + '<div class="frow"><label class="flbl">P.P.C. (precio USD al comprar)</label><input class="finp" id="fp2" type="number" step="any" value="'+(a&&a.ppc||'')+'"></div>'
+    + '<div class="frow"><label class="flbl">Monto invertido ARS (exacto)</label><input class="finp" id="finvp" type="number" step="any" value="'+(a&&a.inv_pesos||'')+'"></div>'
+    + '</div>'
+    + '<div class="frow"><label class="flbl">Nombre CAFCI (solo FCI)</label><input class="finp" id="fcafci" placeholder="Ej: FBA BONOS ARGENTINA" value="'+(a&&a.cafci||'')+'"><div class="fhint">Nombre exacto como aparece en cafci.org.ar</div></div>'
+    + '<div class="mact"><button class="mbtn mbc" onclick="closeMod()">Cancelar</button><button class="mbtn mbp" onclick="saveA(\''+s+'\')">Guardar</button></div>'
+    + '</div></div>';
+}
+
+function closeMod() { document.getElementById('mr').innerHTML=''; }
+
+function saveA(s) {
+  const ticker = document.getElementById('ft').value.trim().toUpperCase();
+  const name   = document.getElementById('fn').value.trim();
+  const fecha  = document.getElementById('fd').value.trim();
+  const qty    = parseFloat(document.getElementById('fq').value);
+  const ppc    = parseFloat(document.getElementById('fp2').value);
+  const moneda = document.getElementById('fm').value;
+  const ratio  = parseFloat(document.getElementById('fratio').value)||1;
+  const invp   = parseFloat(document.getElementById('finvp').value)||null;
+  const cafci  = document.getElementById('fcafci').value.trim().toUpperCase()||null;
+  if (!ticker||isNaN(qty)||isNaN(ppc)) { alert('Completá ticker, cantidad y P.P.C.'); return; }
+  const obj = {ticker,name,fecha,qty,ppc,ratio,inv_pesos:invp,moneda,cafci};
+  if (eid) {
+    const i = P[s].findIndex(x=>x.id===eid);
+    if (i>=0) P[s][i] = {...obj, id:eid};
+  } else {
+    const maxId = P[s].reduce((m,a)=>Math.max(m,a.id),0);
+    P[s].push({...obj, id:maxId+1});
+  }
+  closeMod(); render();
+}
+
+function delA(s,id) {
+  if (!confirm('¿Eliminar este activo?')) return;
+  P[s]=P[s].filter(a=>a.id!==id); render();
+}
+
+// ── INIT ───────────────────────────────────────────────────────────────────────
+render();
+fetchAll();
+</script>
+</body>
+</html>
